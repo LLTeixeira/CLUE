@@ -37,8 +37,12 @@ No data is included in this repository.
   <https://github.com/google-research/population-dynamics>. The notebooks expect one row per
   ZCTA with columns `ZCTA5`, `latitude`, `longitude`, `AREALAND` and `feature0 ... feature329`;
   the coordinates and land area come from the Census ZCTA gazetteer file.
-- **CDC PLACES** (`data/places_zcta_2025.csv`). ZCTA-level release, free download:
-  <https://data.cdc.gov/browse?q=PLACES%20ZCTA>.
+- **CDC PLACES** (`data/places_zcta_2025.csv`). *PLACES: Local Data for Better Health, ZCTA
+  Data, 2025 release* - 40 measures modelled from 2023 BRFSS data (2022 for the five measures
+  collected biennially). Free, no account needed:
+  <https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-ZCTA-Data-2025/qnzd-25i4>
+  (direct CSV: `https://data.cdc.gov/api/views/qnzd-25i4/rows.csv?accessType=DOWNLOAD`).
+  Notebook 02 expects the long format, one row per location and measure.
 - **Census API key**. Free from <https://api.census.gov/data/key_signup.html>. Notebook 01
   reads it from the `CENSUS_API_KEY` environment variable.
 - **ERA5**. Pulled anonymously from the public ARCO-ERA5 Zarr store on Google Cloud; no
