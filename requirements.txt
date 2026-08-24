@@ -1,0 +1,17 @@
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+seaborn
+pyarrow
+joblib
+tqdm
+requests
+xarray
+zarr
+gcsfs
+torch
+geoclip
+huggingface_hub
+skdim
