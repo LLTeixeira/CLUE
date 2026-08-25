@@ -1,3 +1,4 @@
+# core
 pandas
 numpy
 scipy
@@ -8,10 +9,26 @@ pyarrow
 joblib
 tqdm
 requests
+jupyter
+
+# notebook 03: ERA5 from the ARCO-ERA5 Zarr store on Google Cloud
 xarray
 zarr
+dask
 gcsfs
+
+# notebooks 07, 08, 13: location embeddings
 torch
 geoclip
 huggingface_hub
-skdim
+
+# notebooks 08 and 13 also import satclip/satclip/load.py, which pulls in the
+# SatCLIP training stack; these are its runtime dependencies
+lightning
+torchgeo
+timm
+einops
+albumentations
+
+# notebook 13: intrinsic-dimension estimators (imported as `skdim`)
+scikit-dimension

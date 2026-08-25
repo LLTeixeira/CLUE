@@ -13,3 +13,8 @@ README, put them here under these names, and run the notebooks in order.
 | `era5_daily_2022_points.parquet` | written by notebook 03 |
 | `pdfm_with_climate.csv` | written by notebook 04 |
 | `analysis_table.csv` | written by notebook 05 |
+
+`pdfm_zcta_embeddings.csv` needs one row per ZCTA5 with `ZCTA5`, `latitude`, `longitude`,
+`AREALAND` and the embedding coordinates named `feature0 ... feature329`. Notebook 03 reads
+the centroids from it in file order and notebook 04 joins the climate summaries back on that
+same order, so do not reorder or filter rows between the two.
