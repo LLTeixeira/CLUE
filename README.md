@@ -108,9 +108,14 @@ retained targets are unchanged; only the bootstrap means get noisier.
 - The PDFM release carries 330 coordinates per location, split into 128 aggregated search
   trends, 128 maps-and-busyness features and 74 weather-and-air-quality features. The ZCTA
   join published by the data source is missing `feature158`, so the results use 329 of the 330
-  coordinates. Notebook 10 groups coefficients by position, which is what the paper does;
-  with a coordinate missing, that shifts PDFM coordinate 256 from the weather block into the
-  maps block and moves any bar by less than 0.7 percentage points.
+  coordinates and the blocks hold 128, 127 and 74. Notebook 10 reads the surviving coordinate
+  numbers off the embedding file header and maps coefficient position to PDFM coordinate
+  before binning, so a missing coordinate does not shift the block boundaries.
+- Figure 2 reports each block's **mean absolute coefficient per coordinate**, normalised so the
+  three blocks sum to one, not each block's raw sum. The blocks are different sizes, so the raw
+  sums are not comparable across blocks. Earlier revisions of notebook 10 scaled each block by
+  its size before normalising, which amplified the two 128-coordinate blocks and understated
+  weather and air quality by roughly a factor of 1.7; that is fixed.
 - Notebooks 09 and 10 order targets within each domain by Ward clustering on the mean
   coefficient vectors. Several targets are close enough that the ordering of a pair is a
   tie-break; a handful of adjacent pairs sit in the opposite order from the archived PDFs of
