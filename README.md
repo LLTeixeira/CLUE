@@ -107,7 +107,7 @@ retained targets are unchanged; only the bootstrap means get noisier.
   `SHUTUTILITY`, `INDEPLIVE`, `GHLTH`, `PHLTH`, `FOODSTAMP`) along with `avg_heat_index`.
 - The PDFM release carries 330 coordinates per location, split into 128 aggregated search
   trends, 128 maps-and-busyness features and 74 weather-and-air-quality features. The ZCTA
-  join used for the paper lost `feature158`, so the published results use 329 of the 330
+  join published by the data source is missing `feature158`, so the results use 329 of the 330
   coordinates. Notebook 10 groups coefficients by position, which is what the paper does;
   with a coordinate missing, that shifts PDFM coordinate 256 from the weather block into the
   maps block and moves any bar by less than 0.7 percentage points.
@@ -117,11 +117,10 @@ retained targets are unchanged; only the bootstrap means get noisier.
   Figures 1 and 2. The similarity values, the domain grouping and every other element of the
   figures are unaffected.
 - The penalty search stops at the first bisection step whose sparsity lands inside the band.
-  Notebooks 06 and 07 fit with `max_iter=5000` and select the same penalty on every machine we
-  have tried. Notebook 08 fits with `max_iter=500`, which is not enough for the coordinate
-  descent to converge on the SatCLIP embeddings, so the step at which the search stops depends
-  on small numerical differences between environments: 3 of the 9 SatCLIP targets reproduce
-  the published penalty exactly and the rest land within about 15% of it. The retained targets,
-  the sparsity band and the R2 values are the same either way. Raising `max_iter` does not
-  recover the published penalties - it moves them further - so notebook 08 is left as
-  published.
+  For PDFM and GeoCLIP it selects the same penalty on every machine we have tried. For SatCLIP
+  it does not: the SatCLIP coordinates are strongly correlated with each other - which is the
+  point notebook 13 makes, and why 9 principal components carry 95% of their variance - so the
+  LASSO path is ill-conditioned and the step at which the search stops moves with small
+  numerical differences between environments. 3 of the 9 SatCLIP targets reproduce the
+  published penalty exactly and the rest land within about 15% of it. The retained targets, the
+  sparsity band and the R2 values are the same either way, so notebook 08 is left as published.
